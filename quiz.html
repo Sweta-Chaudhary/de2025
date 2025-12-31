@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Master Quiz | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-quiz">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:#f59e0b; top:10%; right:10%"></div>
+        <div class="orb orb-2" style="background:#8b5cf6; bottom:10%; left:10%"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- NAV (Unified Header) -->
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">Challenge</div>
+                <h1>LLM <span class="gradient-text">Master Quiz</span></h1>
+                <p class="hero-subtitle">Test your knowledge. Earn tokens. Become the expert.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container max-600">
+
+                <!-- START SCREEN -->
+                <div id="quizStart" class="glass-panel center reveal-up">
+                    <div class="icon-box" style="font-size: 4rem;">🎓</div>
+                    <h2>Ready to test your skills?</h2>
+                    <p class="muted">10 questions about Prompts, Architecture, and History.</p>
+                    <button id="startQuizBtn" class="btn btn-primary mt-2">Start Quiz</button>
+                </div>
+
+                <!-- QUIZ CONTAINER -->
+                <div id="quizContainer" class="glass-panel hidden">
+                    <div class="quiz-header">
+                        <span class="question-counter">Question <span id="currentQ">1</span>/10</span>
+                        <div class="score-pill">Tokens: <span id="scoreVal">0</span></div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="question-box mt-2">
+                        <h3 id="questionText">What does "GPT" stand for?</h3>
+                    </div>
+
+                    <div class="options-grid mt-2" id="optionsContainer">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <!-- RESULTS SCREEN -->
+                <div id="quizResult" class="glass-panel center hidden">
+                    <div class="icon-box" style="font-size: 4rem;">🏆</div>
+                    <h2>Quiz Complete!</h2>
+                    <p class="muted">You scored <span id="finalScore" class="highlight">0</span> tokens.</p>
+                    <p id="feedbackMsg" class="mt-2">Not bad, keep learning!</p>
+                    <div class="flex-gap mt-2" style="display:flex; justify-content:center; gap:10px;">
+                        <button id="restartBtn" class="btn btn-glass">Try Again</button>
+                        <a href="index.html" class="btn btn-primary">Back Home</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

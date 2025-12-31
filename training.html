@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Simulator | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-training">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:#ef4444; top:20%; left:20%"></div>
+        <div class="orb orb-2" style="background:#3b82f6; bottom:20%; right:20%"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- NAV -->
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">Simulator</div>
+                <h1>Training <span class="gradient-text">Neural Net</span></h1>
+                <p class="hero-subtitle">Watch how huge models learn from data by minimizing Loss.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="training-grid">
+
+                    <!-- LEFT: Controls & Loss -->
+                    <div class="glass-panel reveal-left">
+                        <h3>Hyperparameters</h3>
+                        <div class="control-group mt-2">
+                            <label>Learning Rate: <span id="lrValue" class="mono">0.01</span></label>
+                            <input type="range" id="lrSlider" min="0.001" max="0.1" step="0.001" value="0.01">
+                            <p class="tiny muted">How fast the model updates weights. Too high = unstable. Too low =
+                                slow.</p>
+                        </div>
+
+                        <div class="control-group mt-2">
+                            <label>Batch Size: <span class="mono">32</span> (Fixed)</label>
+                        </div>
+
+                        <hr class="glass-divider my-2">
+
+                        <div class="flex-spread">
+                            <h3>Loss Curve</h3>
+                            <span class="mono highlight" style="font-size:1.2rem;" id="currentLoss">2.450</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="lossChart"></canvas>
+                        </div>
+
+                        <div class="flex-gap mt-2">
+                            <button id="trainBtn" class="btn btn-primary full-width">Start Training</button>
+                            <button id="resetTrainBtn" class="btn btn-glass full-width">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Network Viz -->
+                    <div class="glass-panel reveal-right relative"
+                        style="min-height: 400px; display:flex; flex-direction:column;">
+                        <div class="flex-spread">
+                            <h3>Network Visualization</h3>
+                            <span class="badge" id="epochBadge">Epoch: 0</span>
+                        </div>
+                        <p class="tiny muted mb-2">Live view of neurons firing and weights updating.</p>
+
+                        <canvas id="netCanvas" style="width:100%; height:100%; flex:1;"></canvas>
+
+                        <div class="status-overlay hidden" id="trainCompleteOverlay">
+                            <div class="glass-msg">
+                                <h2>Training Complete!</h2>
+                                <p>Loss minimized. Model converged.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section center">
+            <div class="container max-600">
+                <h2>What is happening?</h2>
+                <p class="muted">
+                    You are simulating <strong>Gradient Descent</strong>. The "Loss" (error) is high at the start
+                    (random guessing).
+                    As training rounds ("Epochs") pass, the model adjusts its internal connections (weights) to reduce
+                    that error.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

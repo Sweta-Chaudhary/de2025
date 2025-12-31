@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Engineering Lab | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-prompting">
+
+    <!-- Background Ambience -->
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:var(--accent)"></div>
+        <div class="orb orb-2" style="background:var(--primary)"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">Skill Builder</div>
+                <h1>Prompt <span class="gradient-text">Engineering</span></h1>
+                <p class="hero-subtitle">The art of talking to AI effectively. Learn how small changes create big
+                    results.</p>
+            </div>
+        </section>
+
+        <!-- PROMPT LAB -->
+        <section class="section">
+            <div class="container">
+                <div class="glass-panel lab-panel">
+                    <div class="lab-header">
+                        <h2>🛠️ The Workbench</h2>
+                        <p>Compare a weak prompt vs. an engineered one.</p>
+                    </div>
+
+                    <div class="lab-grid">
+                        <!-- BAD PROMPT -->
+                        <div class="lab-col">
+                            <div class="terminal-header red-glow">
+                                <span class="label">Weak Input</span>
+                            </div>
+                            <div class="terminal-body" id="badPromptBox">
+                                <p class="mono-text">"Write an email about the meeting."</p>
+                            </div>
+                            <div class="terminal-output muted">
+                                <hr>
+                                <p class="tiny">AI Response:</p>
+                                <p>"Hi Team, We have a meeting. Thanks."</p>
+                                <p class="warning-text">⚠️ Too vague. Missing context, tone, and goal.</p>
+                            </div>
+                        </div>
+
+                        <!-- ACTION -->
+                        <div class="lab-actions center">
+                            <button id="optimizeBtn" class="btn btn-primary">
+                                Optimize ✨
+                            </button>
+                            <div class="arrow-down">⬇️</div>
+                        </div>
+
+                        <!-- GOOD PROMPT -->
+                        <div class="lab-col">
+                            <div class="terminal-header green-glow">
+                                <span class="label">Engineered Input</span>
+                            </div>
+                            <div class="terminal-body" id="goodPromptBox">
+                                <p class="mono-text type-target">Waiting to optimize...</p>
+                            </div>
+                            <div class="terminal-output muted" id="goodOutputBox" style="opacity:0.5">
+                                <hr>
+                                <p class="tiny">AI Response:</p>
+                                <p class="blur-text">Waiting for prompt...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="center">Core Techniques</h2>
+                <div class="grid-3">
+                    <div class="card glass-card">
+                        <h3>Zero-Shot</h3>
+                        <p>Asking the AI to do something without examples.</p>
+                        <code class="code-block">"Translate 'Hello' to Spanish."</code>
+                        <p class="tiny muted">Risk: AI might guess the wrong style.</p>
+                    </div>
+                    <div class="card glass-card">
+                        <h3>Few-Shot</h3>
+                        <p>Giving 2-3 examples to guide the pattern.</p>
+                        <code class="code-block">"Input: Happy -> Output: 😀
+Input: Sad -> Output: 😢
+Input: Excited -> Output:"</code>
+                        <p class="tiny muted">Benefit: Much higher accuracy.</p>
+                    </div>
+                    <div class="card glass-card">
+                        <h3>Chain of Thought</h3>
+                        <p>Asking the AI to "think step by step".</p>
+                        <code class="code-block">"Q: Ro is 5. Bo is 2x Ro. How old is Bo?
+A: Let's think step by step..."</code>
+                        <p class="tiny muted">Benefit: Solves math/logic better.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

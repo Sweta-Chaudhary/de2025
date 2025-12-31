@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Tokenizer | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-tokenizer">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:#10b981; left:50%; top:20%"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- NAV -->
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">Tool</div>
+                <h1>Visual <span class="gradient-text">Tokenizer</span></h1>
+                <p class="hero-subtitle">See how AI breaks down text into numbers.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="tokenizer-app glass-panel reveal-up">
+
+                    <div class="input-area">
+                        <label class="label">Input Text</label>
+                        <textarea id="tokenizerInput" class="glass-textarea"
+                            placeholder="Paste some text here to see how it gets tokenized...">Generative AI models process text in chunks called tokens.</textarea>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="val" id="charCount">0</span>
+                            <span class="lbl">Characters</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="val" id="wordCount">0</span>
+                            <span class="lbl">Words</span>
+                        </div>
+                        <div class="stat-item highlight">
+                            <span class="val" id="tokenCount">0</span>
+                            <span class="lbl">Est. Tokens</span>
+                        </div>
+                    </div>
+
+                    <div class="output-area">
+                        <label class="label">Token View</label>
+                        <div id="tokenViz" class="token-viz-container mono-text">
+                            <!-- Tokens injected here -->
+                        </div>
+                    </div>
+
+                    <div class="info-box glass-detail mt-2">
+                        <p class="tiny muted center">Note: This is an approximation. Real models use specific
+                            vocabularies (like BPE for GPT-4) which might split words differently.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

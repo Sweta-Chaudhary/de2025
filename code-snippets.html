@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Guide | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-code">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:#8b5cf6; right:20%; top:10%"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">For Developers</div>
+                <h1>Code <span class="gradient-text">Snippets</span></h1>
+                <p class="hero-subtitle">Start building with LLMs in minutes.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="code-tabs-wrapper glass-panel">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-lang="python">Python (OpenAI)</button>
+                        <button class="tab-btn" data-lang="js">JavaScript (Node.js)</button>
+                        <button class="tab-btn" data-lang="curl">cURL</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <!-- PYTHON -->
+                        <div class="code-panel active" id="python">
+                            <div class="code-block-header">
+                                <span class="filename">main.py</span>
+                                <button class="copy-btn">Copy</button>
+                            </div>
+                            <pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(api_key="YOUR_KEY")
+
+response = client.chat.completions.create(
+    model="gpt-4",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Explain quantum computing in 1 sentence."}
+    ]
+)
+
+print(response.choices[0].message.content)</code></pre>
+                        </div>
+
+                        <!-- JS -->
+                        <div class="code-panel" id="js">
+                            <div class="code-block-header">
+                                <span class="filename">app.js</span>
+                                <button class="copy-btn">Copy</button>
+                            </div>
+                            <pre><code class="language-javascript">import OpenAI from "openai";
+
+const openai = new OpenAI({ apiKey: 'YOUR_KEY' });
+
+async function main() {
+  const completion = await openai.chat.completions.create({
+    messages: [
+      { role: "system", content: "You are a helpful assistant." },
+      { role: "user", content: "Explain quantum computing in 1 sentence." }
+    ],
+    model: "gpt-4",
+  });
+
+  console.log(completion.choices[0].message.content);
+}
+
+main();</code></pre>
+                        </div>
+
+                        <!-- CURL -->
+                        <div class="code-panel" id="curl">
+                            <div class="code-block-header">
+                                <span class="filename">terminal</span>
+                                <button class="copy-btn">Copy</button>
+                            </div>
+                            <pre><code class="language-bash">curl https://api.openai.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{
+    "model": "gpt-4",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "Hello!"
+      }
+    ]
+  }'</code></pre>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-2 center">
+                    <p class="muted">Check official docs for <a href="#" class="highlight">LangChain</a>, <a href="#"
+                            class="highlight">HuggingFace</a>, or <a href="#" class="highlight">Anthropic</a>.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

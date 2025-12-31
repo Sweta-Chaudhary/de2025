@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture Visualizer | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-arch">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:var(--secondary); opacity:0.3"></div>
+        <div class="grid-overlay" style="mask-image: linear-gradient(to bottom, black, transparent);"></div>
+    </div>
+
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <div class="badge">Deep Dive</div>
+                <h1>Inside the <span class="gradient-text">Brain</span></h1>
+                <p class="hero-subtitle">Visualizing Embeddings, Transformers, and Attention.</p>
+            </div>
+        </section>
+
+        <!-- VECTOR SPACE -->
+        <section class="section">
+            <div class="container two-col">
+                <div class="col-text reveal-left">
+                    <h2>1. Embeddings (The Language of Numbers)</h2>
+                    <p>Computers can't understand "King" or "Queen". They convert words into lists of numbers called
+                        <strong>vectors</strong>.
+                    </p>
+                    <p>Words with similar meanings live close together in this "Vector Space".</p>
+                    <div class="glass-detail">
+                        <p><strong>Analogy:</strong> Think of it like GPS coordinates. "Paris" and "France" are close on
+                            a map. "Paris" and "Pizza" are far apart.</p>
+                    </div>
+                </div>
+                <div class="col-visual reveal-right">
+                    <div class="vector-space-viz">
+                        <div class="point p1">King</div>
+                        <div class="point p2">Queen</div>
+                        <div class="point p3">Man</div>
+                        <div class="point p4">Woman</div>
+                        <div class="line l1"></div>
+                        <div class="line l2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSFORMER -->
+        <section class="section">
+            <div class="container">
+                <div class="glass-panel center reveal-up">
+                    <h2>2. The Transformer Block</h2>
+                    <p class="max-600">This is the engine of modern AI. It takes input tokens and processes them through
+                        "Attention" layers to understand context.</p>
+
+                    <div class="diagram-flow">
+                        <div class="d-box input">Input Tokens</div>
+                        <div class="d-arrow">⬇️</div>
+                        <div class="d-box attention pulse-border">
+                            <strong>Self-Attention Mechanism</strong>
+                            <div class="tiny">"Analyzing relationships between words..."</div>
+                        </div>
+                        <div class="d-arrow">⬇️</div>
+                        <div class="d-box ff">Feed-Forward Network</div>
+                        <div class="d-arrow">⬇️</div>
+                        <div class="d-box output">Next Token Probability</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENTION -->
+        <section class="section">
+            <div class="container two-col">
+                <div class="col-visual reveal-left">
+                    <div class="attention-viz glass-card">
+                        <div class="sentence">
+                            <span class="word w1">The</span>
+                            <span class="word w2">animal</span>
+                            <span class="word w3">didn't</span>
+                            <span class="word w4">cross</span>
+                            <span class="word w5">because</span>
+                            <span class="word w6 underline">it</span>
+                            <span class="word w7">was</span>
+                            <span class="word w8">tired</span>.
+                        </div>
+                        <div class="connection-lines">
+                            <!-- CSS Lines simulating attention -->
+                            <svg width="100%" height="100" style="overflow:visible">
+                                <path d="M 180 0 Q 150 50 60 0" stroke="rgba(124,58,237,0.5)" fill="none"
+                                    class="att-line" />
+                                <path d="M 180 0 Q 200 50 250 0" stroke="rgba(124,58,237,0.8)" fill="none"
+                                    stroke-width="3" class="att-line" />
+                            </svg>
+                        </div>
+                        <p class="tiny center mt-2">"It" attends strongly to "animal" and "tired".</p>
+                    </div>
+                </div>
+                <div class="col-text reveal-right">
+                    <h2>3. Attention Mechanism</h2>
+                    <p>When the model reads "it", how does it know what "it" refers to?</p>
+                    <p><strong>Self-Attention</strong> allows the model to look at other words in the sentence to find
+                        context. In the example, "it" is connected to "animal" and "tired", resolving the ambiguity.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM | The Future of Text</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+
+  <!-- Background Ambience -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <!-- Navigation injected by script.js -->
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text fade-in-up">
+          <div class="badge">Artificial Intelligence 101</div>
+          <h1 class="hero-title">
+            Understanding <span class="gradient-text">Large Language Models</span>
+          </h1>
+          <p class="hero-subtitle">
+            They aren't magic. They are prediction engines trained on the internet's text.
+            Learn how they think, write, and create.
+          </p>
+          <div class="hero-actions">
+            <a href="#how" class="btn btn-primary">Start Learning</a>
+            <a href="#demo" class="btn btn-glass">Try the Demo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-in-up delay-2">
+          <div class="glass-card terminal-card">
+            <div class="terminal-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="title">ai_core.exe</span>
+            </div>
+            <div class="terminal-body">
+              <div class="code-line"><span class="prompt">></span> <span class="cmd">predict_next_token</span>("The
+                future is")</div>
+              <div class="code-output">
+                Analyzing context...<br>
+                Capabilities: [Reasoning, Coding, Creative Writing]<br>
+                Prediction: <span class="typing-effect">"bright"</span><span class="cursor">|</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CONCEPT -->
+    <section id="concept" class="section">
+      <div class="container two-col">
+        <div class="col-visual reveal-left">
+          <div class="concept-art">
+            <div class="layer layer-1">Data</div>
+            <div class="layer layer-2">Pattern</div>
+            <div class="layer layer-3">Prediction</div>
+          </div>
+        </div>
+        <div class="col-text reveal-right">
+          <h2>Everything is a <span class="highlight">Token</span></h2>
+          <p class="lead">
+            LLMs don't read words like we do. They break text into "chunks" called tokens.
+          </p>
+          <p>
+            Imagine reading a book one syllable at a time, but having read every book in existence.
+            You'd get really good at guessing what syllable comes next. That's essentially what an LLM does,
+            but with billions of parameters.
+          </p>
+          <ul class="feature-list">
+            <li><span class="icon">📚</span> Trained on massive datasets (Internet, Books, Code)</li>
+            <li><span class="icon">🧮</span> Uses probability to guess the next piece of text</li>
+            <li><span class="icon">🔄</span> Generates answers word-by-word (token-by-token)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (STEPPER) -->
+    <section id="how" class="section dark-section">
+      <div class="container">
+        <div class="section-header center">
+          <h2>How it Works</h2>
+          <p>From raw data to intelligent conversation.</p>
+        </div>
+
+        <div class="stepper-container reveal-up">
+          <div class="steps-nav">
+            <button class="step-btn active" data-target="step1">1. Training</button>
+            <div class="connector"></div>
+            <button class="step-btn" data-target="step2">2. Fine-Tuning</button>
+            <div class="connector"></div>
+            <button class="step-btn" data-target="step3">3. Inference</button>
+          </div>
+
+          <div class="steps-content">
+            <div class="step-panel active" id="step1">
+              <div class="glass-card">
+                <h3>The Pre-Training Phase</h3>
+                <p>The model reads trillions of words. It learns grammar, facts, reasoning patterns, and coding syntax.
+                  At this stage, it's just a raw "text completer".</p>
+                <div class="stat-row">
+                  <div class="stat">
+                    <span class="val">10TB+</span>
+                    <span class="label">Text Data</span>
+                  </div>
+                  <div class="stat">
+                    <span class="val">Months</span>
+                    <span class="label">Compute Time</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" id="step2">
+              <div class="glass-card">
+                <h3>Fine-Tuning (RLHF)</h3>
+                <p>Humans review the model's outputs. They rate answers as "helpful" or "harmful". The model adjusts to
+                  become a helpful assistant rather than just a mimic.</p>
+                <div class="tags">
+                  <span class="tag">Helpful</span>
+                  <span class="tag">Honest</span>
+                  <span class="tag">Harmless</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-panel" id="step3">
+              <div class="glass-card">
+                <h3>Inference (Chatting)</h3>
+                <p>When you type a prompt, the frozen model calculates the most probable next token based on your input
+                  context. It does this repeatedly to build a response.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="demo-wrapper glass-panel reveal-up">
+          <div class="demo-header">
+            <h2>Interactive "Next Token" Demo</h2>
+            <p>See how the AI predicts what comes next based on context.</p>
+          </div>
+
+          <div class="demo-viz">
+            <div class="context-box">
+              <label>Context (Input):</label>
+              <textarea id="demoInput" rows="2"
+                placeholder="Type a starter... e.g., 'The quick brown fox'">The quick brown fox</textarea>
+            </div>
+
+            <div class="controls-row">
+              <div class="slider-group">
+                <label>Creativity (Temperature): <span id="tempValue">0.5</span></label>
+                <input type="range" id="tempSlider" min="0" max="1" step="0.1" value="0.5">
+              </div>
+              <button id="predictBtn" class="btn btn-accent">Predict Next ✨</button>
+            </div>
+
+            <div class="output-area">
+              <label>Model Prediction:</label>
+              <div id="tokenOutput" class="token-stream">
+                <!-- Tokens will populate here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES GRID -->
+    <section id="cases" class="section">
+      <div class="container">
+        <h2 class="center reveal-up">Powering the Future</h2>
+        <div class="grid-3">
+          <div class="card card-hover reveal-up delay-1">
+            <div class="icon-box">💻</div>
+            <h3>Coding Assistant</h3>
+            <p>Writes boilerplate, finds bugs, and explains complex logic in seconds.</p>
+          </div>
+          <div class="card card-hover reveal-up delay-2">
+            <div class="icon-box">🎨</div>
+            <h3>Creative Writing</h3>
+            <p>Brainstorms ideas, drafts emails, and helps overcome writer's block.</p>
+          </div>
+          <div class="card card-hover reveal-up delay-3">
+            <div class="icon-box">🔍</div>
+            <h3>Semantic Search</h3>
+            <p>Understands the <em>meaning</em> of your query, not just keyword matching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY / MYTHS -->
+    <section id="safety" class="section">
+      <div class="container">
+        <div class="accordions reveal-up">
+          <h2>Safety & Limitations</h2>
+
+          <details class="glass-detail">
+            <summary>🚫 Hallucinations</summary>
+            <p>LLMs can confidently state incorrectly facts. Always verify important information.</p>
+          </details>
+
+          <details class="glass-detail">
+            <summary>🔐 Data Privacy</summary>
+            <p>Never put personal secrets, passwords, or sensitive company data into a public LLM.</p>
+          </details>
+
+          <details class="glass-detail">
+            <summary>🧠 Reasoning vs. Mimicry</summary>
+            <p>While they seem to reason, they are fundamentally pattern matchers. They don't "know" truth.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="brand">
+        <span>LLM Explained</span>
+        <p class="tiny">Made for educational purposes.</p>
+      </div>
+      <div class="links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- API SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="glass-panel modal-content fade-in-up">
+      <div class="flex-spread">
+        <h3>⚙️ API Settings</h3>
+        <button id="closeSettingsBtn" class="icon-btn">✕</button>
+      </div>
+      <p class="muted my-2">Enter your API Key to enable real AI responses in the Prompt Lab and Demo.</p>
+
+      <div class="control-group">
+        <label>Provider</label>
+        <select id="apiProvider" class="w-full">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI (GPT)</option>
+        </select>
+      </div>
+
+      <!-- Footer and Modals injected by script.js -->
+
+      <script src="script.js"></script>
+</body>
+
+</html>

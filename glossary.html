@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Glossary | LLM Explained</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme page-glossary">
+
+    <div class="ambient-bg">
+        <div class="orb orb-1" style="background:#2563eb; top:50%"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation injected by script.js -->
+
+    <main>
+        <section class="hero-mini center">
+            <div class="container">
+                <h1>AI <span class="gradient-text">Dictionary</span></h1>
+                <p class="hero-subtitle">Demystifying the jargon.</p>
+
+                <div class="search-wrap">
+                    <input type="text" id="termSearch" placeholder="Search for 'Hallucination'..." class="glass-input">
+                </div>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="container">
+                <div class="glossary-grid" id="glossaryGrid">
+                    <!-- Terms injected via JS or static here for SEO. Let's do static for simplicity initially + JS filter -->
+
+                    <div class="term-card glass-card" data-term="hallucination">
+                        <h3>Hallucination</h3>
+                        <p>When an AI confidently asserts something that is factually incorrect or made up.</p>
+                        <div class="tag-row"><span class="tag">Risk</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="temperature">
+                        <h3>Temperature</h3>
+                        <p>A setting that controls how "creative" or random the AI's output is. high temp = creative;
+                            low temp = deterministic.</p>
+                        <div class="tag-row"><span class="tag">Parameter</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="token">
+                        <h3>Token</h3>
+                        <p>The basic unit of text for an LLM. It can be a word, part of a word, or a punctuation mark.
+                        </p>
+                        <div class="tag-row"><span class="tag">Core</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="context window">
+                        <h3>Context Window</h3>
+                        <p>The maximum amount of text (in tokens) the model can "remember" or process at one time in a
+                            conversation.</p>
+                        <div class="tag-row"><span class="tag">Limit</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="rag retrieval augmented generation">
+                        <h3>RAG (Retrieval-Augmented Generation)</h3>
+                        <p>A technique where the AI looks up relevant info from a database (like your company docs)
+                            before answering.</p>
+                        <div class="tag-row"><span class="tag">Technique</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="inference">
+                        <h3>Inference</h3>
+                        <p>The process of the model actually "running" to generate an answer after it has already been
+                            trained.</p>
+                        <div class="tag-row"><span class="tag">Process</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="rlhf">
+                        <h3>RLHF</h3>
+                        <p>Reinforcement Learning from Human Feedback. Training the AI using human ratings to make it
+                            helpful and safe.</p>
+                        <div class="tag-row"><span class="tag">Training</span></div>
+                    </div>
+
+                    <div class="term-card glass-card" data-term="parameter">
+                        <h3>Parameter</h3>
+                        <p>The "weights" or settings inside the model. More parameters usually means the model is
+                            smarter (and slower).</p>
+                        <div class="tag-row"><span class="tag">Core</span></div>
+                    </div>
+
+                </div>
+
+                <div id="noResults" class="center hidden" style="margin-top:2rem">
+                    <p class="muted">No terms found matching that.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer injected by script.js -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

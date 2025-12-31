@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM (Large Language Model) — Detailed Page</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.09);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --muted2: rgba(255,255,255,0.55);
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 14px 40px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --accent: #7c5cff;
+      --accent2:#2ee59d;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --good:#2ee59d;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(124,92,255,0.35), transparent 55%),
+        radial-gradient(900px 500px at 85% 20%, rgba(46,229,157,0.20), transparent 55%),
+        radial-gradient(900px 600px at 50% 100%, rgba(255,204,102,0.12), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+      padding:24px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      padding:22px;
+      background:linear-gradient(135deg, rgba(124,92,255,0.16), rgba(46,229,157,0.08));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    header:before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background: radial-gradient(circle at 20% 20%, rgba(124,92,255,0.22), transparent 40%),
+                  radial-gradient(circle at 80% 10%, rgba(46,229,157,0.12), transparent 42%);
+      filter: blur(18px);
+      z-index:0;
+    }
+    header > *{ position:relative; z-index:1; }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      max-width:720px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.06);
+      border-radius:999px;
+      width:fit-content;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(124,92,255,0.18);
+    }
+    h1{
+      margin:0;
+      font-size:34px;
+      letter-spacing:-0.5px;
+      line-height:1.12;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:15px;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+      align-items:flex-start;
+      min-width:260px;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+      transition: transform .12s ease, background .12s ease, border .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background:rgba(255,255,255,0.09); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,0.92), rgba(124,92,255,0.65));
+      border:1px solid rgba(124,92,255,0.55);
+    }
+    .btn.primary:hover{ background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,0.75)); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:18px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns:1fr; }
+      .controls{ justify-content:flex-start; }
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 12px;
+      font-size:18px;
+      letter-spacing:-0.2px;
+    }
+    .muted{ color:var(--muted); }
+
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .pill b{ color:var(--text); }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .tab{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+      cursor:pointer;
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      transition: background .12s ease;
+    }
+    .tab.active{
+      color:var(--text);
+      background:rgba(124,92,255,0.18);
+      border-color: rgba(124,92,255,0.38);
+    }
+
+    .tab-panel{ display:none; }
+    .tab-panel.active{ display:block; }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 680px){
+      .two-col{ grid-template-columns:1fr; }
+    }
+
+    .list{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+    .list li{ margin:6px 0; }
+
+    .mini{
+      padding:14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+    }
+    .mini h3{
+      margin:0 0 8px;
+      font-size:14px;
+    }
+    .kpi{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .kpi-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .bar{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      overflow:hidden;
+      margin-top:6px;
+    }
+    .bar > div{
+      height:100%;
+      width:45%;
+      background: linear-gradient(90deg, rgba(124,92,255,0.95), rgba(46,229,157,0.85));
+    }
+
+    .chat{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .chatbox{
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,0.18);
+      padding:12px;
+      height:320px;
+      overflow:auto;
+    }
+    .msg{
+      display:flex;
+      gap:10px;
+      margin:10px 0;
+      align-items:flex-start;
+    }
+    .avatar{
+      width:34px; height:34px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      color:var(--muted);
+      flex:0 0 auto;
+    }
+    .bubble{
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+      max-width: 92%;
+      line-height:1.45;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .msg.user .avatar{ background:rgba(124,92,255,0.12); border-color:rgba(124,92,255,0.38); color:rgba(255,255,255,0.85); }
+    .msg.user .bubble{ background:rgba(124,92,255,0.14); border-color:rgba(124,92,255,0.28); color:rgba(255,255,255,0.86); }
+    .msg.ai .avatar{ background:rgba(46,229,157,0.08); border-color:rgba(46,229,157,0.28); color:rgba(255,255,255,0.85); }
+
+    .input-row{
+      display:flex;
+      gap:10px;
+    }
+    input[type="text"]{
+      flex:1;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:14px;
+      outline:none;
+      font-size:14px;
+    }
+    input::placeholder{ color: rgba(255,255,255,0.45); }
+
+    .code{
+      font-family:var(--mono);
+      font-size:12.8px;
+      color:rgba(255,255,255,0.85);
+      background:rgba(0,0,0,0.22);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      overflow:auto;
+      line-height:1.55;
+    }
+
+    .callouts{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .callout{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.45;
+    }
+    .callout b{ color:var(--text); }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.05);
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:10px;
+      width:fit-content;
+    }
+    .tag .chip{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--warn);
+      box-shadow:0 0 0 4px rgba(255,204,102,0.14);
+    }
+
+    .footer{
+      color: rgba(255,255,255,0.55);
+      font-size:12px;
+      text-align:center;
+      padding:10px 0;
+    }
+
+    /* light mode toggle */
+    body.light{
+      --bg: #f6f7fb;
+      --card: rgba(0,0,0,0.04);
+      --card2: rgba(0,0,0,0.06);
+      --text: rgba(10,14,24,0.92);
+      --muted: rgba(10,14,24,0.72);
+      --muted2: rgba(10,14,24,0.55);
+      --border: rgba(10,14,24,0.12);
+      --shadow: 0 14px 35px rgba(14,18,28,0.12);
+    }
+    body.light .chatbox{ background:rgba(255,255,255,0.65); }
+    body.light .code{ background:rgba(255,255,255,0.8); }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <div class="badge"><span class="dot"></span> LLM Explained • Large Language Model</div>
+        <h1>Large Language Models (LLMs)</h1>
+        <p class="subtitle">
+          LLMs are AI models trained on massive text to understand language and generate useful outputs:
+          answers, summaries, code, and more.
+        </p>
+        <div class="pill-row">
+          <div class="pill"><b>Core skill:</b> next-token prediction</div>
+          <div class="pill"><b>Strength:</b> language reasoning patterns</div>
+          <div class="pill"><b>Use cases:</b> chat, search, coding, support</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="toggleTheme">Toggle Theme</button>
+        <button class="btn" id="copyLink">Copy Section Link</button>
+        <button class="btn primary" id="startDemo">Run Demo</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: Content Tabs -->
+      <section class="card">
+        <h2>Deep Dive</h2>
+
+        <div class="tabs" role="tablist" aria-label="LLM tabs">
+          <button class="tab active" data-tab="basics">Basics</button>
+          <button class="tab" data-tab="how">How it works</button>
+          <button class="tab" data-tab="uses">Use cases</button>
+          <button class="tab" data-tab="limits">Limitations</button>
+          <button class="tab" data-tab="safety">Safety</button>
+        </div>
+
+        <div class="tab-panel active" id="basics">
+          <div class="two-col">
+            <div class="mini">
+              <h3>What is an LLM?</h3>
+              <ul class="list">
+                <li>AI model trained on huge text data</li>
+                <li>Predicts the next word/token to generate text</li>
+                <li>Can follow instructions, answer questions, write code</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Key terms</h3>
+              <ul class="list">
+                <li><b>Tokens:</b> chunks of text (words/parts of words)</li>
+                <li><b>Prompt:</b> your input/instruction</li>
+                <li><b>Context:</b> info provided in this chat/session</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="mini">
+            <h3>Simple example</h3>
+            <div class="code" id="exampleBox">
+User: Summarize this email in 2 lines.
+LLM: (reads text) → outputs a short summary.
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="how">
+          <div class="two-col">
+            <div class="mini">
+              <h3>Training (high level)</h3>
+              <ul class="list">
+                <li>Trained on large text datasets</li>
+                <li>Learns patterns in language</li>
+                <li>Fine-tuning aligns it to tasks/instructions</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Inference (when you use it)</h3>
+              <ul class="list">
+                <li>You give a prompt</li>
+                <li>Model predicts tokens step-by-step</li>
+                <li>Outputs: answer, code, summary, etc.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="mini">
+            <h3>Mini “next token” visual</h3>
+            <div class="kpi">
+              <div class="kpi-row">
+                <span>Prompt understood</span>
+                <span class="muted" id="kpi1">45%</span>
+              </div>
+              <div class="bar"><div id="bar1"></div></div>
+
+              <div class="kpi-row">
+                <span>Best output confidence</span>
+                <span class="muted" id="kpi2">62%</span>
+              </div>
+              <div class="bar"><div id="bar2" style="width:62%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="uses">
+          <div class="two-col">
+            <div class="mini">
+              <h3>Work</h3>
+              <ul class="list">
+                <li>Customer support replies</li>
+                <li>Docs + PRD drafts</li>
+                <li>SQL/DAX/code generation</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Personal</h3>
+              <ul class="list">
+                <li>Learning & tutoring</li>
+                <li>Travel plans & ideas</li>
+                <li>Content creation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="mini">
+            <h3>Where LLMs shine</h3>
+            <ul class="list">
+              <li>Turning messy text into structured output</li>
+              <li>Drafting fast, then you refine</li>
+              <li>Explaining complex things in simple words</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="limits">
+          <div class="tag"><span class="chip"></span> Important</div>
+          <div class="two-col">
+            <div class="mini">
+              <h3>Common limitations</h3>
+              <ul class="list">
+                <li>May hallucinate (confident but wrong)</li>
+                <li>May miss latest info unless connected to web/tools</li>
+                <li>Can be sensitive to prompt phrasing</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>How to reduce mistakes</h3>
+              <ul class="list">
+                <li>Ask it to show assumptions</li>
+                <li>Provide data/context</li>
+                <li>Cross-check critical facts</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="safety">
+          <div class="two-col">
+            <div class="mini">
+              <h3>Safe usage tips</h3>
+              <ul class="list">
+                <li>Don’t paste passwords / secrets</li>
+                <li>Validate medical/legal/finance outputs</li>
+                <li>Use least data needed</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>Org-level controls</h3>
+              <ul class="list">
+                <li>Data masking</li>
+                <li>Logging + approvals</li>
+                <li>Policy + guardrails</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="callout">
+            <b>Rule of thumb:</b> Use LLMs to speed up thinking + drafting, not to replace verification.
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Interactive Demo -->
+      <aside class="card">
+        <h2>Interactive Demo</h2>
+        <p class="muted" style="margin-top:-6px">
+          This is a simple simulator (not a real AI). It shows how prompts + tone change outputs.
+        </p>
+
+        <div class="chat">
+          <div class="chatbox" id="chatbox" aria-label="chat demo">
+            <div class="msg ai">
+              <div class="avatar">AI</div>
+              <div class="bubble">
+                Hi! Try: “Explain LLM in 1 line” or “Give 3 use cases”.
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <input id="userInput" type="text" placeholder="Type a prompt..." />
+            <button class="btn primary" id="sendBtn">Send</button>
+          </div>
+
+          <div class="callouts">
+            <div class="callout">
+              <b>Prompt tip:</b> Add format rules like “bullet points”, “in 2 lines”, “with example”.
+            </div>
+            <div class="callout">
+              <b>Try:</b> “Summarize like I’m 10 years old” or “Explain with analogy”.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">LLM Page • HTML + CSS + JS • Single file</div>
+  </div>
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+
+        // update URL hash
+        history.replaceState(null, "", "#" + tab.dataset.tab);
+      });
+    });
+
+    // Load tab from hash
+    const hash = (location.hash || "").replace("#", "");
+    if(hash){
+      const btn = [...tabs].find(t => t.dataset.tab === hash);
+      if(btn) btn.click();
+    }
+
+    // Theme toggle
+    const toggleTheme = document.getElementById("toggleTheme");
+    toggleTheme.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+
+    // Copy link
+    const copyLink = document.getElementById("copyLink");
+    copyLink.addEventListener("click", async () => {
+      const url = location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        toast("Link copied!");
+      }catch(e){
+        toast("Copy failed (browser blocked).");
+      }
+    });
+
+    // Demo
+    const chatbox = document.getElementById("chatbox");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const startDemo = document.getElementById("startDemo");
+
+    function addMsg(role, text){
+      const wrap = document.createElement("div");
+      wrap.className = "msg " + role;
+
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.textContent = role === "user" ? "U" : "AI";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      wrap.appendChild(av);
+      wrap.appendChild(bubble);
+      chatbox.appendChild(wrap);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function fakeLLM(prompt){
+      const p = prompt.toLowerCase();
+
+      // simple rules to simulate "instruction following"
+      if(p.includes("1 line") || p.includes("one line")){
+        return "LLM is an AI model trained on huge text to understand and generate human-like language.";
+      }
+      if(p.includes("use cases") || p.includes("usecase") || p.includes("examples")){
+        return "• Chatbots/support\\n• Summaries & writing\\n• Code/SQL generation";
+      }
+      if(p.includes("like i’m 10") || p.includes("like i'm 10") || p.includes("kid")){
+        return "Think of an LLM like a super-smart autocomplete that learned from lots of books and websites.";
+      }
+      if(p.includes("limitations") || p.includes("weakness")){
+        return "It can sound confident but be wrong, and it needs good prompts + fact checks for critical topics.";
+      }
+      if(p.includes("tokens")){
+        return "Tokens are small pieces of text (parts of words). LLMs read and output tokens step-by-step.";
+      }
+      if(p.includes("prompt") && (p.includes("tip") || p.includes("better"))){
+        return "Be specific: add format, constraints, and context. Example: “Give 5 bullets, with 1 example each.”";
+      }
+      return "Try adding constraints: “in bullets”, “with example”, “in 2 lines”, “for beginners”.";
+    }
+
+    function send(){
+      const text = userInput.value.trim();
+      if(!text) return;
+      addMsg("user", text);
+      userInput.value = "";
+
+      // "thinking" message
+      const thinking = document.createElement("div");
+      thinking.className = "msg ai";
+      thinking.innerHTML = '<div class="avatar">AI</div><div class="bubble">Thinking...</div>';
+      chatbox.appendChild(thinking);
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      setTimeout(() => {
+        thinking.remove();
+        addMsg("ai", fakeLLM(text));
+      }, 450);
+    }
+
+    sendBtn.addEventListener("click", send);
+    userInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") send();
+    });
+
+    // Run demo button
+    startDemo.addEventListener("click", () => {
+      addMsg("user", "Explain LLM in 1 line");
+      setTimeout(() => addMsg("ai", fakeLLM("Explain LLM in 1 line")), 350);
+      setTimeout(() => addMsg("user", "Give 3 use cases"), 750);
+      setTimeout(() => addMsg("ai", fakeLLM("Give 3 use cases")), 1100);
+    });
+
+    // KPI animation
+    const bar1 = document.getElementById("bar1");
+    const kpi1 = document.getElementById("kpi1");
+    let v = 45;
+    setInterval(() => {
+      v += (Math.random() * 14 - 7);
+      v = Math.max(20, Math.min(92, v));
+      bar1.style.width = v.toFixed(0) + "%";
+      kpi1.textContent = v.toFixed(0) + "%";
+    }, 900);
+
+    // tiny toast
+    function toast(msg){
+      const t = document.createElement("div");
+      t.textContent = msg;
+      t.style.position = "fixed";
+      t.style.bottom = "20px";
+      t.style.left = "50%";
+      t.style.transform = "translateX(-50%)";
+      t.style.padding = "10px 12px";
+      t.style.borderRadius = "12px";
+      t.style.border = "1px solid rgba(255,255,255,0.18)";
+      t.style.background = "rgba(0,0,0,0.55)";
+      t.style.color = "rgba(255,255,255,0.92)";
+      t.style.backdropFilter = "blur(8px)";
+      t.style.zIndex = "9999";
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1100);
+    }
+  </script>
+</body>
+</html>
